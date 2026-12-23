@@ -36,9 +36,10 @@ checkout:
 engine:
   id: copilot
   env:
-    # Literal URL on purpose: gh-aw then adds openrouter.ai to the firewall allow-list
-    # for both the review and the threat-detection step. The key never enters the
-    # agent container; the AWF API proxy sidecar holds it.
+    # Literal URL on purpose: gh-aw then adds openrouter.ai to the review's firewall
+    # allow-list. With gh-aw 1.5 the threat-detection step has an empty allow-list and
+    # reaches OpenRouter only through the AWF API proxy sidecar, which also holds the key:
+    # it never enters the agent container.
     COPILOT_PROVIDER_BASE_URL: https://openrouter.ai/api/v1
     COPILOT_PROVIDER_API_KEY: ${{ secrets.AI_API_KEY }}
     COPILOT_PROVIDER_TYPE: openai
