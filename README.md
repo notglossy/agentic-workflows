@@ -16,6 +16,10 @@ gh secret set AI_API_KEY --repo notglossy/<repo>    # OpenRouter key
 git add .github .gitattributes && git commit -m "ci: add AI PR review"
 ```
 
+The review fails on the pull request that first adds it ("Failed to resolve runtime import path"): gh-aw 1.5 reads
+the prompt from the PR's base commit, which does not have `pr-review.md` yet. It works on pull requests opened after
+that one merges. To test it first, open a throwaway PR into the installing branch instead of `main`.
+
 It also writes `.gitattributes` (lock files marked generated), `.github/skills/agentic-workflows/` (a skill for
 coding agents) and `.vscode/settings.json`; keep or drop them as you like. The files the review needs:
 
