@@ -32,7 +32,7 @@ Optional, per repository:
 - `.github/ai-review-instructions.md`: project context and settled decisions, appended to the prompt at run time.
   Start from [`examples/ai-review-instructions.md`](examples/ai-review-instructions.md).
 - `AI_MODEL` repository variable: any OpenRouter model id with tool calling and streaming (default
-  `google/gemini-3.8-flash`). If it costs more than the `models.default-ai-credits-pricing` rate, raise that too.
+  `~deepseek/deepseek-flash-latest`). If it costs more than the `models.default-ai-credits-pricing` rate, raise that too.
 
 ## Update
 
