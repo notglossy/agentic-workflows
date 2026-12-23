@@ -1,8 +1,8 @@
 # Review instructions for <project>
 
 Copy this file to `.github/ai-review-instructions.md` in a repository that uses the `pr-review` workflow. The
-review appends it to its prompt at run time, read from the PR head. It is optional: delete it and the review
-runs with the shared prompt only.
+review appends it to its prompt at run time. A PR that edits it is reviewed under the base version. It is
+optional: delete it and the review runs with the shared prompt only.
 
 ## Project context
 
