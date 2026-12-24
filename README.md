@@ -4,7 +4,7 @@ Shared [gh-aw](https://github.github.com/gh-aw/) workflows for notglossy reposit
 
 | Workflow | What it does |
 |---|---|
-| [`pr-review`](workflows/pr-review.md) | Reviews same-repo, non-draft PRs for bugs, security and over-engineering. Copilot CLI in gh-aw's sandbox, inference via OpenRouter (BYOK). Posts inline comments plus one `COMMENT` review. |
+| [`pr-review`](workflows/pr-review.md) | Reviews same-repo, non-draft PRs for bugs, security problems and data loss. Copilot CLI in gh-aw's sandbox, inference via OpenRouter (BYOK). Posts at most 8 inline comments plus one short `COMMENT` review. |
 
 ## Add to a repository
 
@@ -31,6 +31,8 @@ Optional, per repository:
 
 - `.github/ai-review-instructions.md`: project context and settled decisions, appended to the prompt at run time.
   Start from [`examples/ai-review-instructions.md`](examples/ai-review-instructions.md).
+  It does not need notes about `pr-review.md` or its lock file: the review skips workflow files installed from here and
+  only says in its summary that they changed, so read local edits to them yourself.
 - `AI_MODEL` repository variable: any OpenRouter model id with tool calling and streaming (default
   `~deepseek/deepseek-flash-latest`). If it costs more than the `models.default-ai-credits-pricing` rate, raise that too.
 
